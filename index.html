@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>蒼嶺戦記 ─ 風鳴りの古橋</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c6-6 9 4 16-1v10c-6 6-10-4-16 1"/></symbol>
+<symbol id="sword" viewBox="0 0 24 24"><path d="M7 14 17 4l5-2-1 5L10 18M4 12l8 8m-5-4-5 5m0-2 3 3"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><path d="m4 11 4-5 5-1 4 5 4 1m-8-6-3 8 5 3 1 6M9 15l-2 4-5 1"/><circle cx="15" cy="2.8" r="1.7"/></symbol>
+<symbol id="skill" viewBox="0 0 24 24"><path d="m12 2 2.5 7 6.5 3-6.5 2.5L12 22l-2.5-7.5L3 12l6.5-3ZM5 2v5M2.5 4.5h5M19 17v5m-2.5-2.5h5"/></symbol>
+<symbol id="guard" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 4-3 8-8 11-5-3-8-7-8-11V5ZM12 3v17"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 6 6m0-6-6 6"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1q4 4 0 8m3-11q6 7 0 14"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="m3 6 1 6 6-1M4 12a8.5 8.5 0 1 1 4 8"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M4 11h10q7 0 7 9"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6M6 10h8M10 6v8"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6M6 10h8"/></symbol>
+</svg>
+<main>
+<canvas id="board" tabindex="0" aria-label="戦場。矢印キーで選択、Zで決定、Xで戻る"></canvas>
+<button id="stage" title="作戦と勝利条件" class="plate" data-do="mission">
+<svg viewBox="0 0 60 72" class="crest" aria-hidden="true"><path fill="#12396e" stroke="#e7bf65" stroke-width="2" d="M3 4h54v46L30 69 3 50Z"/><path fill="none" stroke="#b9a371" d="M7 8h46v40L30 64 7 48Z"/>
+<path fill="#ffdf88" d="M30 10 36 33 30 47 24 33ZM11 19l12 7 1 7-10-6Zm38 0-12 7-1 7 10-6ZM12 30l13 7 2 6-11-7zm36 0-13 7-2 6 11-7zM30 48l4 5-4 5-4-5Z"/></svg>
+<span><small id="chapter"></small><strong id="title"></strong><span id="goal"></span></span></button>
+<div id="queue"></div>
+<nav id="tools" class="plate">
+<button data-do="sound" title="音の切替" id="music"></button>
+<button data-do="speed" title="演出速度" id="speed"></button>
+<button data-do="help" title="遊び方" aria-label="遊び方">？</button>
+<button data-do="menu" title="メニュー" aria-label="メニュー"><svg><use href="#menu"/></svg></button>
+</nav>
+<aside id="camera" class="plate">
+<button data-do="left" title="左回転 [Q]" aria-label="左回転"><svg><use href="#turn"/></svg></button>
+<button data-do="right" title="右回転 [E]" aria-label="右回転"><svg style="transform:scaleX(-1)"><use href="#turn"/></svg></button>
+<button data-do="minus" title="縮小" aria-label="縮小"><svg><use href="#minus"/></svg></button>
+<button data-do="plus" title="拡大" aria-label="拡大"><svg><use href="#plus"/></svg></button>
+<button data-do="reset" title="全体表示 [R]" aria-label="全体表示">全</button>
+</aside>
+<div id="detail" hidden></div>
+<button id="card" class="plate" data-do="current"></button>
+<div id="commands" class="plate"></div>
+<div id="cue" role="status"></div>
+<div id="notice" role="status"></div>
+<dialog id="dialog" class="plate"></dialog>
+<audio loop id="bgm" preload="none" src="assets/march.mp3"></audio>
+</main>
+<script src="rules.js"></script><script src="art.js"></script><script src="field.js"></script><script src="game.js"></script>
+</body>
+</html>
